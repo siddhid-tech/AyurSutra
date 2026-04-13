@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jadibooty Room</title>
+
+<style>
+:root{
+--sage-green:#6B8E23;
+--muted-sage:#8FA97A;
+--warm-beige:#F5F5DC;   /* background */
+--light-beige:#FAF7F0;  /* cards */
+}
+
+body{
+font-family:Segoe UI, sans-serif;
+margin:0;
+background:var(--warm-beige); /* changed */
+color:#2d3436;
+}
+
+/* HEADER */
+
+header{
+background:var(--sage-green);
+color:white;
+text-align:center;
+padding:25px;
+font-size:32px;
+letter-spacing:1px;
+border-bottom-left-radius:20px;
+border-bottom-right-radius:20px;
+}
+
+/* GRID */
+
+.container{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+padding:40px;
+}
+
+/* CARD */
+
+.card{
+background:var(--light-beige); /* changed */
+border-radius:14px;
+padding:20px;
+text-align:center;
+box-shadow:0 5px 12px rgba(0,0,0,0.12);
+cursor:pointer;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-6px) scale(1.02);
+}
+
+.card img{
+width:180px;
+height:180px;
+object-fit:contain;
+margin-bottom:10px;
+}
+
+.card h3{
+margin:5px 0;
+}
+
+.card p{
+font-size:14px;
+color:#555;
+}
+
+/* POPUP */
+.popup-content img{
+width:180px;
+height:180px;
+object-fit:contain; /* keeps image inside box without stretching */
+display:block;
+margin:10px auto;
+}
+
+.popup{ 
+    display:none; 
+    position:fixed; 
+    top:0; left:0; 
+    width:100%; 
+    height:100%; 
+    background:rgba(0,0,0,0.6); 
+    justify-content:center; align-items:center; 
+} 
+.popup-content{
+background:var(--warm-beige);
+width:450px;
+padding:25px;
+border-radius:14px;
+text-align:center;
+box-shadow:0 8px 18px rgba(0,0,0,0.2);
+
+/* FIX */
+min-height:420px; /* keeps all popups same height */
+}
+
+.popup-content p{
+font-size:14px;
+text-align:left;
+margin:8px 0;
+line-height:1.4;
+max-height:100px;
+overflow:hidden;
+}
+/* CART BOX */
+.cart-btn,
+.prepare-btn{
+background:var(--muted-sage); /* changed */
+color:white;
+border:none;
+padding:10px 18px;
+margin-top:10px;
+cursor:pointer;
+border-radius:20px; /* more curved = premium pill look */
+font-size:14px;
+transition:0.25s ease;
+}
+
+.cart-btn:hover,
+.prepare-btn:hover{
+background:#7a9468; /* slightly darker muted sage */
+transform:scale(1.05);
+}
+
+.cart-box{
+position:fixed;
+bottom:20px;
+right:20px;
+width:240px;
+background:var(--light-beige);
+padding:15px;
+border-radius:18px; /* softer */
+box-shadow:0 10px 25px rgba(0,0,0,0.18);
+
+/* subtle border for premium feel */
+border:1px solid #e6e2d3;
+}
+
+#cartList{
+display:flex;
+flex-direction:column;
+align-items:center; /* THIS centers all items */
+padding:0;
+margin:0;
+list-style:none;
+}
+
+#cartList li{
+background:#f1f1f1;
+margin:10px 0;
+padding:10px 14px;
+border-radius:12px;
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+
+width:90%; /* slightly wider but centered */
+max-width:200px; /* keeps it neat inside cart */
+
+box-shadow:0 4px 10px rgba(0,0,0,0.12);
+font-size:14px;
+}
+
+/* TEXT */
+#cartList li span{
+flex:1;
+text-align:left;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+}
+
+/* BUTTON stays same */
+.delete-btn{
+background:#d96c6c;
+color:white;
+border:none;
+padding:6px 10px;
+border-radius:10px;
+font-size:12px;
+cursor:pointer;
+margin-left:10px;
+}
+
+#cartList li:hover{
+transform:translateX(3px);
+}
+
+
+
+.delete-btn:hover{
+background:#b84f4f;
+transform:scale(1.08);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+Jadibooty Room
+</header>
+
+<div class="cart-box">
+<h3>Herb Cart</h3>
+<ul id="cartList"></ul>
+
+<button id="prepareBtn" class="prepare-btn" onclick="startPreparation()" style="display:none;">
+Start Preparing Medicine
+</button>
+
+</div>
+
+<div class="container">
+
+<div class="card" onclick="openPopup('Aloe Vera')">
+<img src="aloevera.png">
+<h3>Aloe Vera</h3>
+<p>Known for skin healing, hydration, and digestive health.</p>
+</div>
+
+<div class="card" onclick="openPopup('Amla')">
+<img src="amla.png">
+<h3>Amla</h3>
+<p>Rich in Vitamin C and boosts immunity naturally.</p>
+</div>
+
+<div class="card" onclick="openPopup('Ashwagandha')">
+<img src="ashwagandha.png">
+<h3>Ashwagandha</h3>
+<p>Helps reduce stress and improves strength and energy.</p>
+</div>
+
+<div class="card" onclick="openPopup('Brahmi')">
+<img src="brahmi.png">
+<h3>Brahmi</h3>
+<p>Known for improving memory, focus, and brain health.</p>
+</div>
+
+<div class="card" onclick="openPopup('Giloy')">
+<img src="giloy.png">
+<h3>Giloy</h3>
+<p>Improves immunity and helps fight infections.</p>
+</div>
+
+<div class="card" onclick="openPopup('Neem')">
+<img src="neem.png">
+<h3>Neem</h3>
+<p>Powerful antibacterial herb used for skin and blood purification.</p>
+</div>
+
+<div class="card" onclick="openPopup('Tulsi')">
+<img src="tulsi.png">
+<h3>Tulsi</h3>
+<p>Sacred herb used for respiratory health and immunity.</p>
+</div>
+
+<div class="card" onclick="openPopup('Turmeric')">
+<img src="Turmeric.png">
+<h3>Turmeric</h3>
+<p>Natural anti-inflammatory and healing herb.</p>
+</div>
+
+<div class="card" onclick="openPopup('Pudina')">
+<img src="pudina.png">
+<h3>Pudina</h3>
+<p>Cooling herb that improves digestion and refreshes the stomach.</p>
+</div>
+
+<div class="card" onclick="openPopup('Hing')">
+<img src="hing.png">
+<h3>Hing</h3>
+<p>Strong digestive herb used to reduce gas and stomach problems.</p>
+</div>
+
+<div class="card" onclick="openPopup('Sunthi')">
+<img src="sunthi.png">
+<h3>Sunthi</h3>
+<p>Dried ginger used for cough, cold, and digestion.</p>
+</div>
+
+<div class="card" onclick="openPopup('Mulethi')">
+<img src="mulethi.png">
+<h3>Mulethi</h3>
+<p>Soothes throat and helps treat cough and respiratory problems.</p>
+</div>
+
+<div class="card" onclick="openPopup('Cardamom')">
+<img src="cardimom.png">
+<h3>Cardamom</h3>
+<p>Improves digestion and freshens breath naturally.</p>
+</div>
+
+<div class="card" onclick="openPopup('Cinnamon')">
+<img src="cinnamon.png">
+<h3>Cinnamon</h3>
+<p>Helps control blood sugar and supports digestion.</p>
+</div>
+
+<div class="card" onclick="openPopup('Clove')">
+<img src="clove.png">
+<h3>Clove</h3>
+<p>Strong antibacterial herb used for dental pain relief.</p>
+</div>
+
+<div class="card" onclick="openPopup('Pepper')">
+<img src="pepper.png">
+<h3>Pepper</h3>
+<p>Powerful spice that improves digestion and helps relieve cold and cough.</p>
+</div>
+
+</div>
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+
+<div class="popup-content">
+
+<span class="close" onclick="closePopup()">✖</span>
+
+<h2 id="pName"></h2>
+
+<img id="pImage">
+
+<p><b>Pros:</b> <span id="pPros"></span></p>
+<p><b>Cons:</b> <span id="pCons"></span></p>
+<p><b>Uses:</b> <span id="pUses"></span></p>
+
+<button class="cart-btn" onclick="addToCart()">Add to Cart</button>
+
+</div>
+</div>
+
+<script>
+
+let cart=[]
+
+const herbData={
+
+"Aloe Vera":{
+img:"aloevera.png",
+pros:"Good for skin healing, digestion, and hydration.",
+cons:"Overuse may cause stomach cramps.",
+uses:"Used in skin gels, digestive tonics, and burn treatment."
+},
+
+"Amla":{
+img:"amla.png",
+pros:"Extremely rich in Vitamin C and boosts immunity.",
+cons:"Excess intake may cause acidity.",
+uses:"Used in juices, powders, and Ayurvedic medicines."
+},
+
+"Ashwagandha":{
+img:"ashwagandha.png",
+pros:"Reduces stress and improves stamina.",
+cons:"Not recommended for pregnant women.",
+uses:"Used in stress relief medicines and energy tonics."
+},
+
+"Brahmi":{
+img:"brahmi.png",
+pros:"Improves memory, concentration, and brain function.",
+cons:"Excess use may cause nausea in some people.",
+uses:"Used in brain tonics, stress relief medicines, and memory boosters."
+},
+
+"Giloy":{
+img:"giloy.png",
+pros:"Boosts immunity and fights infections.",
+cons:"Excess intake may lower blood sugar.",
+uses:"Used in fever treatments and immunity boosters."
+},
+
+"Neem":{
+img:"neem.png",
+pros:"Powerful antibacterial and blood purifier.",
+cons:"Very bitter and excessive use may affect liver.",
+uses:"Used in skin treatments and detox medicines."
+},
+
+"Tulsi":{
+img:"tulsi.png",
+pros:"Improves respiratory health and immunity.",
+cons:"Overuse may lower blood sugar.",
+uses:"Used in herbal teas and cold remedies."
+},
+
+"Turmeric":{
+img:"Turmeric.png",
+pros:"Strong anti-inflammatory and antioxidant.",
+cons:"Excess intake may cause stomach irritation.",
+uses:"Used in healing medicines and immunity tonics."
+},
+
+"Pudina":{
+img:"pudina.png",
+pros:"Helps digestion and refreshes the stomach.",
+cons:"Excess consumption may cause heartburn.",
+uses:"Used in digestive medicines, herbal teas, and cooling tonics."
+},
+
+"Hing":{
+img:"hing.png",
+pros:"Very effective for reducing gas and improving digestion.",
+cons:"Strong smell and excessive use may irritate stomach.",
+uses:"Used in digestive powders and stomach remedies."
+},
+
+"Sunthi":{
+img:"sunthi.png",
+pros:"Good for cough, cold, and digestion.",
+cons:"Too much intake may cause body heat.",
+uses:"Used in cough medicines and digestive tonics."
+},
+
+"Mulethi":{
+img:"mulethi.png",
+pros:"Soothes throat and helps with cough and respiratory problems.",
+cons:"Excess intake may increase blood pressure.",
+uses:"Used in cough syrups, throat medicines, and herbal teas."
+},
+
+"Cardamom":{
+img:"cardamom.png",
+pros:"Helps digestion, freshens breath, and supports respiratory health.",
+cons:"Excess intake may cause stomach irritation in some people.",
+uses:"Used in digestive medicines, herbal teas, and breath fresheners."
+},
+
+"Cinnamon":{
+img:"cinnamon.png",
+pros:"Helps control blood sugar and improves digestion.",
+cons:"Too much intake may affect liver due to strong compounds.",
+uses:"Used in immunity tonics, digestive medicines, and herbal drinks."
+},
+
+"Clove":{
+img:"clove.png",
+pros:"Strong antibacterial and excellent for tooth pain relief.",
+cons:"Excess use may irritate mouth or stomach.",
+uses:"Used in dental remedies, cough medicines, and antiseptic treatments."
+},
+
+"Pepper":{
+img:"pepper.png",
+pros:"Improves digestion, boosts metabolism, and helps relieve cough and cold.",
+cons:"Excess consumption may cause stomach irritation or acidity.",
+uses:"Used in digestive medicines, cough remedies, and immunity boosting herbal preparations."
+}
+
+}
+
+let currentHerb=""
+
+function openPopup(name){
+
+currentHerb=name
+
+document.getElementById("popup").style.display="flex"
+
+document.getElementById("pName").innerText=name
+document.getElementById("pImage").src=herbData[name].img
+document.getElementById("pPros").innerText=herbData[name].pros
+document.getElementById("pCons").innerText=herbData[name].cons
+document.getElementById("pUses").innerText=herbData[name].uses
+
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none"
+}
+
+function addToCart(){
+
+if(cart.includes(currentHerb)){
+alert("Already added to cart")
+return
+}
+
+cart.push(currentHerb)
+
+updateCartUI()
+
+}
+
+function updateCartUI(){
+
+let cartList=document.getElementById("cartList")
+let prepareBtn=document.getElementById("prepareBtn")
+
+cartList.innerHTML=""
+
+cart.forEach((item,index)=>{
+
+let li=document.createElement("li")
+
+li.innerHTML =
+`<span>${item}</span>
+<button class="delete-btn" onclick="removeFromCart(${index})">✖</button>`
+
+cartList.appendChild(li)
+
+})
+
+if(cart.length > 0){
+prepareBtn.style.display="block"
+}else{
+prepareBtn.style.display="none"
+}
+
+}
+
+function startPreparation(){
+
+localStorage.setItem("selectedHerbs", JSON.stringify(cart));
+localStorage.setItem("fromJadibooti", "true");
+
+// ✅ SEND TO BACKEND
+fetch("http://127.0.0.1:5000/save-selection", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        herbs: cart,
+        patient: localStorage.getItem("currentPatient")
+    })
+})
+.then(() => {
+    window.location.href="preparation_room.html";
+});
+
+}
+function removeFromCart(index){
+
+cart.splice(index,1)
+
+updateCartUI()
+
+}  
+
+// Get allowed herbs from patient room
+let allowedHerbs = JSON.parse(localStorage.getItem("allowedHerbs")) || [];
+window.onload = function(){
+
+let allowedHerbs = JSON.parse(localStorage.getItem("allowedHerbs"));
+
+console.log("Allowed Herbs:", allowedHerbs);
+
+// ✅ If no patient selected → show all herbs
+if(!allowedHerbs || allowedHerbs.length === 0){
+return;
+}
+
+// ✅ Filter herbs
+let cards = document.querySelectorAll(".card");
+
+cards.forEach(card => {
+
+let herbName = card.querySelector("h3").innerText.trim();
+
+if(!allowedHerbs.includes(herbName)){
+card.style.display = "none";
+}
+
+});
+
+}
+
+console.log("Allowed Herbs:", allowedHerbs);
+
+</script>
+
+</body>
+</html>

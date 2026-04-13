@@ -1,0 +1,185 @@
+{
+  "patients":[
+
+    {
+      "id":1,
+      "name":"Aarav",
+      "disease":"Acidity",
+      "description":"Burning sensation in stomach after eating spicy food.",
+      "herbs":["Pudina","Amla"],
+      "steps":[
+        {"step":1,"instruction":"Select Pudina and Amla","allowedActions":["selectHerb"]},
+        {"step":2,"instruction":"Grind the herbs","allowedActions":["grind"]},
+        {"step":3,"instruction":"Mix with water","allowedActions":["boil"]},
+        {"step":4,"instruction":"Serve the remedy","allowedActions":["serve"]}
+      ],
+      "avatar":"boy1.png"
+    },
+
+    {
+      "id":2,
+      "name":"Diya",
+      "disease":"Cold",
+      "description":"Sneezing and runny nose due to seasonal change.",
+      "herbs":["Tulsi","Pepper"],
+      "steps":[
+        {"step":1,"instruction":"Select Tulsi and Pepper","allowedActions":["selectHerb"]},
+        {"step":2,"instruction":"Grind the herbs","allowedActions":["grind"]},
+        {"step":3,"instruction":"Boil with water","allowedActions":["boil"]},
+        {"step":4,"instruction":"Serve the medicine","allowedActions":["serve"]}
+      ],
+      "avatar":"girl1.png"
+    },
+
+    {
+      "id":3,
+      "name":"Rohan",
+      "disease":"Cough",
+      "description":"Persistent dry cough especially at night.",
+      "herbs":["Tulsi","Sunthi"],
+      "steps":[
+        {"step":1,"instruction":"Select Tulsi and Sunthi","allowedActions":["selectHerb"]},
+        {"step":2,"instruction":"Crush the herbs","allowedActions":["grind"]},
+        {"step":3,"instruction":"Boil properly","allowedActions":["boil"]},
+        {"step":4,"instruction":"Serve warm","allowedActions":["serve"]}
+      ],
+      "avatar":"boy2.png"
+    },
+
+    {
+      "id":4,
+      "name":"Meera",
+      "disease":"Skin Infection",
+      "description":"Red itchy skin patches causing irritation.",
+      "herbs":["Neem","Turmeric"],
+      "steps":[
+        {"step":1,"instruction":"Select Neem and Turmeric","allowedActions":["selectHerb"]},
+        {"step":2,"instruction":"Grind into paste","allowedActions":["grind"]},
+        {"step":3,"instruction":"Mix properly","allowedActions":["boil"]},
+        {"step":4,"instruction":"Apply remedy","allowedActions":["serve"]}
+      ],
+      "avatar":"girl2.png"
+    },
+
+    {
+      "id":5,
+      "name":"Kabir",
+      "disease":"Weak Digestion",
+      "description":"Food digestion is slow and causes heaviness.",
+      "herbs":["Hing","Sunthi"],
+      "steps":[
+        {"step":1,"instruction":"Select Hing and Sunthi","allowedActions":["selectHerb"]},
+        {"step":2,"instruction":"Grind finely","allowedActions":["grind"]},
+        {"step":3,"instruction":"Mix with warm water","allowedActions":["boil"]},
+        {"step":4,"instruction":"Serve the mixture","allowedActions":["serve"]}
+      ],
+      "avatar":"boy3.png"
+    },
+
+    {
+      "id":6,
+      "name":"Anaya",
+      "disease":"Hair Fall",
+      "description":"Hair loss due to weak scalp nutrition.",
+      "herbs":["Amla","Brahmi"],
+      "steps":[
+        {"step":1,"instruction":"Select Amla and Brahmi","allowedActions":["selectHerb"]},
+        {"step":2,"instruction":"Grind into paste","allowedActions":["grind"]},
+        {"step":3,"instruction":"Mix well","allowedActions":["boil"]},
+        {"step":4,"instruction":"Apply on scalp","allowedActions":["serve"]}
+      ],
+      "avatar":"girl3.png"
+    },
+
+    {
+      "id":7,
+      "name":"Vihaan",
+      "disease":"Fever",
+      "description":"High body temperature with weakness.",
+      "herbs":["Giloy","Tulsi"],
+      "steps":[
+        {"step":1,"instruction":"Select Giloy and Tulsi","allowedActions":["selectHerb"]},
+        {"step":2,"instruction":"Crush the herbs","allowedActions":["grind"]},
+        {"step":3,"instruction":"Boil properly","allowedActions":["boil"]},
+        {"step":4,"instruction":"Serve warm decoction","allowedActions":["serve"]}
+      ],
+      "avatar":"boy1.png"
+    },
+
+    {
+      "id":8,
+      "name":"Isha",
+      "disease":"Headache",
+      "description":"Frequent headaches caused by stress.",
+      "herbs":["Brahmi","Amla"],
+      "steps":[
+        {"step":1,"instruction":"Select Brahmi and Amla","allowedActions":["selectHerb"]},
+        {"step":2,"instruction":"Grind well","allowedActions":["grind"]},
+        {"step":3,"instruction":"Mix properly","allowedActions":["boil"]},
+        {"step":4,"instruction":"Apply or consume","allowedActions":["serve"]}
+      ],
+      "avatar":"girl1.png"
+    },
+
+    {
+      "id":9,
+      "name":"Arjun",
+      "disease":"Joint Pain",
+      "description":"Pain and stiffness in joints while moving.",
+      "herbs":["Ashwagandha","Turmeric"],
+      "steps":[
+        {"step":1,"instruction":"Select Ashwagandha and Turmeric","allowedActions":["selectHerb"]},
+        {"step":2,"instruction":"Grind into powder","allowedActions":["grind"]},
+        {"step":3,"instruction":"Mix with warm oil","allowedActions":["boil"]},
+        {"step":4,"instruction":"Apply on joints","allowedActions":["serve"]}
+      ],
+      "avatar":"boy2.png"
+    },
+
+    {
+      "id":10,
+      "name":"Sanya",
+      "disease":"Low Energy",
+      "description":"Feeling tired and weak throughout the day.",
+      "herbs":["Ashwagandha","Amla"],
+      "steps":[
+        {"step":1,"instruction":"Select Ashwagandha and Amla","allowedActions":["selectHerb"]},
+        {"step":2,"instruction":"Grind properly","allowedActions":["grind"]},
+        {"step":3,"instruction":"Mix with milk","allowedActions":["boil"]},
+        {"step":4,"instruction":"Serve drink","allowedActions":["serve"]}
+      ],
+      "avatar":"girl2.png"
+    },
+
+    {
+      "id":11,
+      "name":"Dev",
+      "disease":"Gas Problem",
+      "description":"Stomach gas and bloating after meals.",
+      "herbs":["Hing","Pudina"],
+      "steps":[
+        {"step":1,"instruction":"Select Hing and Pudina","allowedActions":["selectHerb"]},
+        {"step":2,"instruction":"Grind finely","allowedActions":["grind"]},
+        {"step":3,"instruction":"Mix with warm water","allowedActions":["boil"]},
+        {"step":4,"instruction":"Serve remedy","allowedActions":["serve"]}
+      ],
+      "avatar":"boy3.png"
+    },
+
+    {
+      "id":12,
+      "name":"Riya",
+      "disease":"Throat Infection",
+      "description":"Pain and irritation in throat while speaking.",
+      "herbs":["Mulethi","Tulsi"],
+      "steps":[
+        {"step":1,"instruction":"Select Mulethi and Tulsi","allowedActions":["selectHerb"]},
+        {"step":2,"instruction":"Grind the herbs","allowedActions":["grind"]},
+        {"step":3,"instruction":"Boil properly","allowedActions":["boil"]},
+        {"step":4,"instruction":"Serve warm decoction","allowedActions":["serve"]}
+      ],
+      "avatar":"girl3.png"
+    }
+
+  ]
+}

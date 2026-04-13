@@ -1,0 +1,225 @@
+{
+  "remedies":[
+
+    {
+      "symptom":"cough",
+      "herb":"Tulsi",
+      "herbs":["Tulsi"],
+      "dosha":"Kapha",
+      "benefits":"Relieves cough, improves immunity, clears respiratory tract",
+      "usage":"Boil 5-6 tulsi leaves in water and drink twice daily",
+      "points":10
+    },
+
+    {
+      "symptom":"cold",
+      "herb":"Ginger",
+      "herbs":["Ginger"],
+      "dosha":"Kapha",
+      "benefits":"Reduces throat irritation and improves digestion",
+      "usage":"Drink ginger tea with honey",
+      "points":10
+    },
+
+    {
+      "symptom":"stress",
+      "herb":"Ashwagandha",
+      "herbs":["Ashwagandha"],
+      "dosha":"Vata",
+      "benefits":"Reduces stress, improves strength and immunity",
+      "usage":"Take 1 tsp powder with warm milk at night",
+      "points":15
+    },
+
+    {
+      "symptom":"skin",
+      "herb":"Neem",
+      "herbs":["Neem"],
+      "dosha":"Pitta",
+      "benefits":"Purifies blood and improves skin health",
+      "usage":"Apply neem paste or drink neem water",
+      "points":10
+    },
+
+    {
+      "symptom":"digestion",
+      "herb":"Ajwain",
+      "herbs":["Ajwain"],
+      "dosha":"Vata",
+      "benefits":"Improves digestion and relieves gas",
+      "usage":"Chew ajwain seeds after meals",
+      "points":10
+    },
+
+    {
+      "symptom":"immunity",
+      "herb":"Amla",
+      "herbs":["Amla"],
+      "dosha":"Tridosha",
+      "benefits":"Rich in vitamin C and boosts immunity",
+      "usage":"Consume amla juice daily",
+      "points":12
+    },
+
+    {
+      "symptom":"joint pain",
+      "herb":"Turmeric",
+      "herbs":["Turmeric"],
+      "dosha":"Vata",
+      "benefits":"Reduces inflammation and joint pain",
+      "usage":"Drink turmeric milk before sleep",
+      "points":15
+    },
+
+    {
+      "symptom":"acidity",
+      "herb":"Fennel",
+      "herbs":["Fennel"],
+      "dosha":"Pitta",
+      "benefits":"Cools stomach and improves digestion",
+      "usage":"Chew fennel seeds after meals",
+      "points":10
+    },
+
+    {
+      "symptom":"fatigue",
+      "herb":"Shatavari",
+      "herbs":["Shatavari"],
+      "dosha":"Pitta",
+      "benefits":"Improves energy and hormonal balance",
+      "usage":"Take shatavari powder with milk",
+      "points":15
+    },
+
+    {
+      "symptom":"headache",
+      "herb":"Brahmi",
+      "herbs":["Brahmi"],
+      "dosha":"Vata",
+      "benefits":"Improves brain function and relieves headaches",
+      "usage":"Consume brahmi juice or powder",
+      "points":12
+    },
+
+    {
+      "symptom":"insomnia",
+      "herb":"Jatamansi",
+      "herbs":["Jatamansi"],
+      "dosha":"Vata",
+      "benefits":"Calms the nervous system and improves sleep",
+      "usage":"Take jatamansi powder with warm milk",
+      "points":15
+    },
+
+    {
+      "symptom":"fever",
+      "herb":"Giloy",
+      "herbs":["Giloy"],
+      "dosha":"Tridosha",
+      "benefits":"Boosts immunity and reduces fever",
+      "usage":"Drink giloy juice daily",
+      "points":15
+    },
+
+    {
+      "symptom":"weight loss",
+      "herb":"Triphala",
+      "herbs":["Triphala"],
+      "dosha":"Kapha",
+      "benefits":"Improves metabolism and digestion",
+      "usage":"Take triphala powder before sleep",
+      "points":12
+    },
+
+    {
+      "symptom":"hair fall",
+      "herb":"Bhringraj",
+      "herbs":["Bhringraj"],
+      "dosha":"Pitta",
+      "benefits":"Promotes hair growth and reduces hair fall",
+      "usage":"Apply bhringraj oil on scalp",
+      "points":10
+    },
+
+    {
+      "symptom":"constipation",
+      "herb":"Isabgol",
+      "herbs":["Isabgol"],
+      "dosha":"Vata",
+      "benefits":"Improves bowel movement",
+      "usage":"Take 1 spoon with warm water",
+      "points":10
+    },
+
+    {
+      "symptom":"diabetes",
+      "herb":"Karela",
+      "herbs":["Karela"],
+      "dosha":"Kapha",
+      "benefits":"Helps control blood sugar levels",
+      "usage":"Drink karela juice in morning",
+      "points":20
+    },
+
+    {
+      "symptom":"liver health",
+      "herb":"Kutki",
+      "herbs":["Kutki"],
+      "dosha":"Pitta",
+      "benefits":"Improves liver detoxification",
+      "usage":"Take kutki powder with water",
+      "points":15
+    },
+
+    {
+      "symptom":"memory",
+      "herb":"Shankhpushpi",
+      "herbs":["Shankhpushpi"],
+      "dosha":"Vata",
+      "benefits":"Improves memory and concentration",
+      "usage":"Consume syrup or powder daily",
+      "points":15
+    },
+
+    {
+      "symptom":"anxiety",
+      "herb":"Tagar",
+      "herbs":["Tagar"],
+      "dosha":"Vata",
+      "benefits":"Calms nervous system",
+      "usage":"Take tagar powder with milk",
+      "points":15
+    },
+
+    {
+      "symptom":"blood purification",
+      "herb":"Manjistha",
+      "herbs":["Manjistha"],
+      "dosha":"Pitta",
+      "benefits":"Purifies blood and improves skin",
+      "usage":"Drink manjistha decoction",
+      "points":12
+    },
+
+    {
+      "symptom":"strong cough",
+      "herb":"Tulsi + Ginger",
+      "herbs":["Tulsi","Ginger"],
+      "dosha":"Kapha",
+      "benefits":"Powerful relief from cough and throat infection",
+      "usage":"Boil tulsi and ginger together and drink twice daily",
+      "points":25
+    },
+
+    {
+      "symptom":"deep stress",
+      "herb":"Ashwagandha + Brahmi",
+      "herbs":["Ashwagandha","Brahmi"],
+      "dosha":"Vata",
+      "benefits":"Relaxes mind and boosts brain power",
+      "usage":"Take both powders with warm milk",
+      "points":30
+    }
+
+  ]
+}

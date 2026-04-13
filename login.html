@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | AyurWarrior</title>
+<link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+<div class="popup">
+
+    <!-- STEP 1: Welcome -->
+    <div id="welcome" class="active">
+        <h2>Welcome 🌿</h2>
+        <p>Ready to begin your journey?</p>
+        <button type="button" onclick="showLogin()">Login</button>
+        <button type="button" onclick="showSignup()">Sign Up</button>
+    </div>
+
+    <!-- STEP 2: Login -->
+    <div id="login">
+        <h2>Login 🌱</h2>
+        <input type="text" placeholder="Username">
+        <input type="password" placeholder="Password">
+        <button type="button" onclick="loginUser()">Login</button>
+        <p onclick="goBack()">← Back</p>
+    </div>
+
+    <!-- STEP 3: Signup -->
+    <div id="signup">
+        <h2>Sign Up 🌸</h2>
+        <input type="text" placeholder="Username">
+        <input type="password" placeholder="Password">
+        <input type="password" placeholder="Confirm Password">
+        <button type="button" onclick="signupUser()">Create Account</button>
+        <p onclick="goBack()">← Back</p>
+    </div>
+
+</div>
+
+<script src="login.js"></script>
+
+</body>
+</html>

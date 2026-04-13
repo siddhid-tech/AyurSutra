@@ -1,0 +1,166 @@
+/* 🔥 LOVABLE THEME IMPORTED */
+
+body {
+  margin: 0;
+  font-family: 'Noto Serif', serif;
+  background: #f5f1e8;
+  color: #333;
+}
+
+/* Layout */
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+/* 🌿 GURUDEV */
+.gurudev {
+  width: 22%;
+  background: #2f4f3f;
+  color: #f5f1e8;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 0 25px 25px 0;
+}
+
+.sidebar-header {
+  font-family: 'Teko', sans-serif;
+  font-size: 1.6rem;
+  margin-bottom: 15px;
+}
+
+/* Chat */
+.chat-area {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.message {
+  background: rgba(255,255,255,0.2);
+  padding: 10px;
+  border-radius: 12px;
+}
+
+/* Input */
+.chat-input-container {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+}
+
+.send-btn {
+  border-radius: 50%;
+  border: none;
+  width: 40px;
+  cursor: pointer;
+}
+
+/* 🌿 HERBS */
+.herbs {
+  width: 20%;
+  background: #f0e6d6;
+  padding: 15px;
+  border-radius: 20px;
+  margin: 10px;
+}
+
+#herbList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.herb-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  padding: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.herb-item img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+/* ⚗️ WORK AREA */
+.work-area {
+  width: 40%;
+  background: #faf7f0;
+  padding: 15px;
+  border-radius: 20px;
+  margin: 10px;
+}
+
+#workDisplay {
+  height: 220px;
+  background: white;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+/* Buttons */
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.controls button {
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: none;
+  background: #c9a44c;
+  color: white;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  background: #b8933f;
+}
+
+/* Steps */
+#stepBox {
+  margin-top: 15px;
+  background: white;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+/* 🧪 TOOLS */
+.tools {
+  width: 70px;
+  background: #ede7f6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  border-radius: 25px 0 0 25px;
+}
+
+.tools button {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+}

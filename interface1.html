@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AyurSutra</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-color: #FAF3E8;
+    --text-main: #5A3E36;
+    --accent-green: #7FA37C;
+    --muted-stone: #F3EDE4;
+    --border-color: #E2DDD3;
+    --white: #FFFFFF;
+    --max-width: 1200px;
+
+    /* cute */
+    --blush-pink: #F8E1E7;
+}
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg-color);
+    color:var(--text-main);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3,h4{
+    font-family:'Playfair Display',serif;
+    font-weight:700;
+}
+
+a{text-decoration:none;color:inherit;transition:0.3s ease;}
+
+.container{
+    max-width:var(--max-width);
+    margin:0 auto;
+    padding:0 40px;
+}
+
+/* NAVIGATION (ONLY COLOR CHANGED) */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    height:70px;
+    background:linear-gradient(to right, #A8C3A0, #F8E1E7);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border-color);
+    display:flex;
+    align-items:center;
+    z-index:1000;
+}
+
+.nav-content{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    width:100%;
+}
+
+.logo{
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+    font-size:13px;
+    font-weight:500;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+}
+
+.nav-links a:hover{
+    color:var(--accent-green);
+}
+
+/* HERO */
+.hero{
+    padding-top:160px;
+    padding-bottom:120px;
+    display:grid;
+    grid-template-columns:1.2fr 0.8fr;
+    gap:70px;
+    align-items:center;
+}
+
+.hero-text h1{
+    font-size:48px;
+    margin-bottom:28px;
+    max-width:620px;
+}
+
+.hero-text p{
+    font-size:18px;
+    color:#4A4A4A;
+    max-width:520px;
+}
+
+.hero-image{
+    height:470px;
+    border-radius:16px;
+    overflow:hidden;
+    position:relative;
+}
+
+.hero-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.hero-image::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to bottom, rgba(0,0,0,0.05), rgba(0,0,0,0.2));
+}
+
+/* SECTIONS */
+section{
+    padding:100px 0;
+    border-top:1px solid var(--border-color);
+    scroll-margin-top:100px;
+}
+
+.grid-2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:90px;
+    align-items:center;
+}
+
+.section-tag{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    font-weight:700;
+    color:var(--accent-green);
+    margin-bottom:16px;
+    display:block;
+}
+
+.content-image{
+    width:100%;
+    height:420px;
+    object-fit:cover;
+    border-radius:16px;
+}
+
+.research-item{
+    padding:22px 0;
+    border-bottom:1px solid var(--border-color);
+}
+
+.research-item:last-child{
+    border-bottom:none;
+}
+
+/* METHOD SLIDER */
+.method-slider{
+    display:flex;
+    gap:30px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding-bottom:10px;
+    -webkit-overflow-scrolling:touch;
+}
+
+.method-slider::-webkit-scrollbar{
+    display:none;
+}
+
+.method-card{
+    min-width:320px;
+    flex:0 0 auto;
+    border:1px solid var(--border-color);
+    border-radius:18px;
+    overflow:hidden;
+    background:var(--white);
+    scroll-snap-align:start;
+    transition:0.3s ease;
+}
+
+.method-card:hover{
+    transform:translateY(-5px);
+    background:var(--blush-pink);
+}
+
+.method-index{
+    position:absolute;
+    top:15px;
+    left:15px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.1em;
+    background:rgba(255,255,255,0.85);
+    padding:4px 8px;
+    border-radius:6px;
+}
+
+.method-img{
+    height:220px;
+    width:100%;
+    object-fit:cover;
+}
+
+.method-info{
+    padding:24px;
+}
+
+/* CTA */
+.cta-section{
+    text-align:center;
+    background:linear-gradient(to right, var(--muted-stone), var(--blush-pink));
+    padding:110px 0;
+    border:none;
+}
+
+.btn-primary{
+    display:inline-block;
+    background:var(--accent-green);
+    color:white;
+    padding:16px 50px;
+    font-size:15px;
+    font-weight:600;
+    border-radius:25px;
+    letter-spacing:0.05em;
+    transition:0.3s;
+}
+
+.btn-primary:hover{
+    background:#6a8f68;
+}
+
+/* FOOTER */
+footer{
+    background:#3E3A36;
+    color:#E8E6E1;
+    padding:80px 0 40px;
+    font-size:14px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:1.5fr 1fr 1fr 1fr;
+    gap:50px;
+    margin-bottom:60px;
+}
+
+.footer-heading{
+    color:white;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    margin-bottom:20px;
+}
+
+.footer-bottom{
+    border-top:1px solid #333;
+    padding-top:30px;
+    text-align:center;
+    font-size:12px;
+    color:#777;
+}
+
+/* RESPONSIVE */
+@media(max-width:992px){
+    .hero,.grid-2,.footer-grid{
+        grid-template-columns:1fr;
+    }
+    .hero-image{order:-1;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="container nav-content">
+<div class="logo">AyurSutra</div>
+<div class="nav-links">
+<a href="#about">About</a>
+<a href="#research">Research</a>
+<a href="#methodology">Methodology</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
+</nav>
+
+<header class="container hero">
+<div class="hero-text">
+<h1>Digitizing Ayurvedic Knowledge Through Structured Research and Learning</h1>
+<p>An institutional framework dedicated to structured documentation, analysis, and digital preservation of traditional medicinal methodologies.</p>
+</div>
+<div class="hero-image">
+<img src="https://naturallifehealing.com/wp-content/uploads/2025/05/Navigating-Herbal-Medicine-Remedies-in-a-Digital-World.webp">
+</div>
+</header>
+
+<section id="about">
+<div class="container grid-2">
+<img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&q=80&w=800" class="content-image">
+<div>
+<span class="section-tag">Institutional Purpose</span>
+<h2>A Standardized Digital Approach</h2>
+<p>Our platform bridges ancient medicinal documentation with modern structured systems, enabling organized classification, preparation mapping, and analytical learning.</p>
+</div>
+</div>
+</section>
+
+<section id="research">
+<div class="container grid-2">
+<div>
+<span class="section-tag">Analysis</span>
+<h2>Research & Documentation Framework</h2>
+<div class="research-item"><h3>Herb Categorization</h3><p>Structured botanical classification aligned with traditional properties.</p></div>
+<div class="research-item"><h3>Preparation Documentation</h3><p>Recorded formulation stages with procedural clarity.</p></div>
+<div class="research-item"><h3>Analytical Framework</h3><p>Standardized observational models for learning and comparison.</p></div>
+</div>
+<img src="https://img.freepik.com/premium-photo/botanical-research-herbs-flowers-test-tubes_861748-53298.jpg" class="content-image">
+</div>
+</section>
+
+<section id="methodology">
+<div class="container">
+<span class="section-tag" style="text-align:center;display:block;">Framework</span>
+<h2 style="text-align:center;margin-bottom:20px;">Methodology Overview</h2>
+<p style="text-align:center;max-width:600px;margin:0 auto 60px;color:#555;">
+Structured pillars defining our digital research architecture.
+</p>
+
+<div class="method-slider" id="methodSlider">
+
+<div class="method-card">
+<span class="method-index"></span>
+<img src="https://emi.parkview.com/media/Image/Dashboard_835_Herbs_9_23.jpeg" class="method-img">
+<div class="method-info">
+<h4>Knowledge Rooms</h4>
+<p>Digitally structured herb and concept categorization environments.</p>
+</div>
+</div>
+
+<div class="method-card">
+<span class="method-index"></span>
+<img src="https://medlineplus.gov/images/HerbalMedicine_share.jpg" class="method-img">
+<div class="method-info">
+<h4>Preparation Systems</h4>
+<p>Stepwise documentation of traditional formulation processes.</p>
+</div>
+</div>
+
+<div class="method-card">
+<span class="method-index"></span>
+<img src="https://thumbs.dreamstime.com/b/digital-collage-herbal-remedies-women-care-floral-design-generative-ai-illustration-showcasing-products-integrated-352390817.jpg" class="method-img">
+<div class="method-info">
+<h4>Clinical Logic</h4>
+<p>Mapping diagnostic reasoning into structured digital models.</p>
+</div>
+</div>
+
+<div class="method-card">
+<span class="method-index"></span>
+<img src="https://thumbs.dreamstime.com/z/digital-collage-herbal-remedies-women-care-floral-design-generative-ai-illustration-showcasing-products-integrated-352390732.jpg?w=992" class="method-img">
+<div class="method-info">
+<h4>Comparative Analysis</h4>
+<p>Cross-referencing classical texts with observational frameworks.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="contact" class="cta-section">
+<div class="container">
+<h2 style="margin-bottom:30px;">Begin your structured exploration of Ayurvedic knowledge.</h2>
+<a href="login.html" class="btn-primary">Let’s Learn</a>
+</div>
+</section>
+
+<footer>
+<div class="container footer-grid">
+<div><h4 style="color:white;margin-bottom:20px;">AYURVEDA RESEARCH</h4><p>Advancing structured digital documentation of traditional knowledge systems.</p></div>
+<div><span class="footer-heading">Platform</span><p>About<br>Research<br>Methodology</p></div>
+<div><span class="footer-heading">Resources</span><p>Instagram<br>YouTube<br>ResearchGate</p></div>
+<div><span class="footer-heading">Contact</span><p>research@platform.edu<br>+1 (555) 012-3456</p></div>
+</div>
+<div class="footer-bottom">© 2026 Ayurveda Digital Research Initiative</div>
+</footer>
+
+
+</body>
+</html>

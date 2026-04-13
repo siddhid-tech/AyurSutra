@@ -1,0 +1,71 @@
+:root {
+    --warm-beige: #F5F5DC;
+    --sage-green: #6B8E23;
+    --muted-sage: #8FA97A;
+    --light-beige:#FAF7F0;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: #FAF7F0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* POPUP BOX */
+.popup {
+    background: var(--warm-beige);
+    padding: 30px;
+    border-radius: 20px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* HIDE ALL SECTIONS */
+.popup div {
+    display: none;
+}
+
+/* SHOW ACTIVE */
+.popup .active {
+    display: block;
+}
+
+/* INPUTS */
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+/* BUTTONS */
+button {
+    width: 95%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 12px;
+    background: var(--sage-green);
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: var(--muted-sage);
+}
+
+/* BACK TEXT */
+p {
+    cursor: pointer;
+    color: #555;
+    font-size: 14px;
+}

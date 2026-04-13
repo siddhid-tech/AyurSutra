@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AyurSutra</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--sage-green:#6B8E23;
+--muted-sage:#8FA97A;
+--warm-beige:#F5F5DC;
+--muted-gold:#C9A227;
+--deep-brown:#3E2723;
+--soft-white:rgba(255,255,255,0.6);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background-color:var(--warm-beige);
+background-image:url("https://www.transparenttextures.com/patterns/leaf.png");
+color:var(--deep-brown);
+height:100vh;
+display:flex;
+overflow:hidden;
+}
+
+/* Sidebar */
+
+.sidebar{
+width:22%;
+background-color:var(--muted-sage);
+display:flex;
+flex-direction:column;
+border-radius:0 30px 30px 0;
+box-shadow:10px 0 30px rgba(0,0,0,0.05);
+padding:20px;
+}
+
+.sidebar-header{
+font-family:'Cormorant Garamond',serif;
+font-size:1.2rem;
+margin-bottom:20px;
+border-bottom:1px solid rgba(0,0,0,0.1);
+padding-bottom:10px;
+}
+
+.chat-area{
+flex-grow:1;
+overflow-y:auto;
+display:flex;
+flex-direction:column;
+gap:12px;
+padding-right:5px;
+}
+
+.message{
+background:var(--soft-white);
+padding:10px 14px;
+border-radius:14px;
+font-size:0.9rem;
+max-width:85%;
+}
+
+.user{
+align-self:flex-end;
+background:#ffffff;
+}
+
+.guru{
+align-self:flex-start;
+}
+
+.chat-input-container{
+margin-top:15px;
+}
+
+.chat-input{
+width:100%;
+padding:10px 15px;
+border-radius:20px;
+border:none;
+background:var(--warm-beige);
+outline:none;
+}
+
+/* Main */
+
+.main-content{
+width:78%;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+position:relative;
+}
+
+.app-name{
+position:absolute;
+top:30px;
+right:50px;
+font-family:'Cormorant Garamond',serif;
+letter-spacing:3px;
+font-size:0.8rem;
+}
+
+.hero-container{
+text-align:center;
+position:relative;
+}
+
+.aura-glow{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:350px;
+height:350px;
+background:radial-gradient(circle, rgba(201,162,39,0.2) 0%, rgba(245,245,220,0) 70%);
+}
+
+.vaidya-img{
+height:320px;
+position:relative;
+z-index:2;
+}
+
+.welcome-text{
+font-family:'Cormorant Garamond',serif;
+font-style:italic;
+font-size:1.7rem;
+margin-top:10px;
+}
+
+.nav-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+margin-top:25px;
+width:420px;
+}
+
+.nav-button{
+background:white;
+padding:22px;
+border-radius:18px;
+text-align:center;
+cursor:pointer;
+text-decoration:none;
+color:var(--deep-brown);
+transition:0.3s;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.nav-button:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+.tip-strip{
+position:absolute;
+bottom:25px;
+font-size:0.85rem;
+color:var(--sage-green);
+}
+
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+<div class="sidebar-header">Guru Dev</div>
+
+<div class="chat-area" id="chatWindow">
+
+<div class="message guru">
+Namaste. I am here to guide your wellness journey. How do you feel today?
+</div>
+
+</div>
+
+<div class="chat-input-container">
+
+<input
+type="text"
+class="chat-input"
+placeholder="Ask about cough, cold, stress..."
+id="chatInput"
+/>
+
+</div>
+
+</aside>
+
+<main class="main-content">
+
+<div class="app-name">VedaFlow Wellness</div>
+
+<section class="hero-container">
+
+<div class="aura-glow"></div>
+
+<!-- IMPORTANT: put image in same folder -->
+<img src="GuruDevimage.png" class="vaidya-img">
+
+<h1 class="welcome-text">
+Balance your Doshas. Discover your nature.
+</h1>
+
+</section>
+
+<nav class="nav-grid">
+
+<a href="#" class="nav-button" onclick="openJadibootiRoom()">🌿 Jadibooti Room</a>
+
+<a href="preparation_room.html" class="nav-button">🏺 Preparation Room</a>
+
+<a href="patient_room.html" class="nav-button">🧘 Patient Room</a>   
+
+<a href="#" class="nav-button">📜 Fun Facts</a>
+
+</nav>
+
+<div class="tip-strip">
+🌿 Today’s Ayurvedic Tip: Begin your morning with warm water.
+</div>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
